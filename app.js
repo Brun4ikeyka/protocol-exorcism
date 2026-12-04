@@ -236,14 +236,21 @@
       drawerLinks.innerHTML = "";
     }
 
+    if (drawer.hidden) lastFocus = document.activeElement;
     drawer.hidden = false;
     document.body.style.overflow = "hidden";
-    drawer.querySelector(".drawer-panel").scrollTop = 0;
+    const panel = drawer.querySelector(".drawer-panel");
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
   }
+
+  let lastFocus = null;
 
   function closeDrawer() {
     drawer.hidden = true;
     document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
   }
 
   document.querySelectorAll("[data-drawer]").forEach((el) => {
@@ -258,13 +265,15 @@
     if (e.key === "Escape" && !drawer.hidden) closeDrawer();
   });
 
-  // Scroll progress bar
+  // Scroll progress bar + top bar hairline
   const progressBar = document.getElementById("scroll-progress");
+  const topbar = document.getElementById("topbar");
   function updateProgress() {
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
     progressBar.style.width = `${pct}%`;
+    if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 8);
   }
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
@@ -277,11 +286,28 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     themeLabel.textContent = theme === "ink" ? "Светлая тема" : "Тёмная тема";
-    if (themeMeta) themeMeta.setAttribute("content", theme === "ink" ? "#090a0c" : "#f7f5f0");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "ink" ? "#0a0a0b" : "#f2eee5");
   }
 
   themeToggle.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme") || "ink";
     applyTheme(current === "ink" ? "paper" : "ink");
   });
+
+  // Quiet reveal on scroll (content stays visible without JS / with reduced motion)
+  const revealEls = document.querySelectorAll(".reveal");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduceMotion) {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+  }
 })();

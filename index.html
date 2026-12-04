@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090a0c" />
+  <meta name="theme-color" content="#0a0a0b" />
   <title>Протокол «Экзорцизм» — Александр Беспаликов</title>
   <meta name="description" content="Личное управленческое сопровождение собственников, чья годовая оборотка была выше $1,000,000 и села ниже. $10,000 фикс + 10% только с роста выше базы. Ниже базы — $0." />
 
@@ -19,327 +19,399 @@
   <meta name="twitter:description" content="Личное сопровождение собственников 1-на-1. Убрать лишнее. Добавить нужное." />
   <meta name="twitter:image" content="https://bespalikov.com/images/engraving-escape.webp" />
 
-  <!-- Unified Single Typeface: Inter -->
+  <!-- Type system: Cormorant Garamond (display) · Inter (text) · IBM Plex Mono (catalogue marks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
+  <link rel="preload" as="image" href="./images/engraving-escape.webp" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
   <div class="progress-track" aria-hidden="true">
     <div id="scroll-progress" class="progress-bar"></div>
   </div>
 
-  <main class="page">
+  <!-- TOP BAR -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="author" href="#main" aria-label="Александр Беспаликов — в начало">
+        <img
+          src="./images/avatar-closeup.webp"
+          alt="Александр Беспаликов"
+          width="48"
+          height="48"
+          class="author-avatar"
+        />
+        <span class="author-meta">
+          <span class="author-name">Александр Беспаликов</span>
+          <span class="author-role">Протокол «Экзорцизм» · Личное сопровождение B2B</span>
+        </span>
+      </a>
 
-    <!-- MASTHEAD -->
-    <header class="masthead">
-      <div class="masthead-top">
-        <div class="author">
-          <img
-            src="./images/avatar-closeup.webp"
-            alt="Александр Беспаликов"
-            width="48"
-            height="48"
-            class="author-avatar"
-          />
-          <div class="author-meta">
-            <div class="author-name">Александр Беспаликов</div>
-            <div class="author-role">Протокол «Экзорцизм» · Личное сопровождение B2B</div>
-          </div>
-        </div>
-
+      <div class="topbar-right">
         <div class="slot-indicator">
           <span class="slot-dot" aria-hidden="true"></span>
           <span>До 4 человек одновременно</span>
         </div>
+        <a class="topbar-cta" href="#entry">
+          <span>Стратегическая сессия</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
+    </div>
+  </header>
 
-      <figure class="engraving">
-        <div class="engraving-frame">
-          <img
-            src="./images/engraving-escape.webp"
-            alt="Гравюра: отделение отработавшей первой ступени и выход корабля на чистую траекторию"
-            width="1572"
-            height="664"
-            class="engraving-img"
-            fetchpriority="high"
-          />
-        </div>
-        <figcaption class="engraving-caption">
-          <span>Лист I · Отделение первой ступени</span>
-          <span class="caption-right">Балласт остаётся внизу</span>
-        </figcaption>
-      </figure>
-    </header>
+  <main class="page" id="main">
 
     <!-- BLOCK 1: HERO -->
-    <section class="section hero">
-      <div class="eyebrow">Сделка на 12 месяцев · Строго 1-на-1</div>
-
-      <h1 class="h1">
-        Для собственников, чья оборотка уже была выше $1,000,000 в год — и села ниже.
-      </h1>
-
-      <div class="prose">
-        <p>
-          У рынка бывают спады.
-          Но чаще потеря миллиона в год — это цена за то, что собственник полез заниматься не своим делом.
-        </p>
-
-        <p class="beat">
-          Никакой мистики. Чистая управленческая методология:
-        </p>
-
-        <p class="mantra">
-          Убрать лишнее. Добавить нужное.
-        </p>
-
-        <p>
-          Вы и без меня знаете, какая работа в вашем дне лишняя.
-          Проблема не в знаниях.
-        </p>
-
-        <p class="beat">
-          Проблема в том, что без внешней фиксации стоп-лосса вы продолжаете кормить балласт — пока впереди не вырастает <button type="button" class="wiki-term" data-drawer="node-wall">бетонная «Стена»</button>.
-        </p>
-      </div>
-    </section>
-
-    <!-- BLOCK 2: THREE HOLES (UNIFIED HAIRLINE LIST) -->
-    <section class="section">
-      <div class="section-head">
-        <span class="section-label">01 · Три дыры, которые держат бизнес внизу</span>
-      </div>
-
-      <div class="prose">
-        <p>Ваш бизнес уже умеет делать деньги — один раз вы эту планку брали.</p>
-        <p class="beat">
-          Вы либо пополняете тело вклада и живёте на процент.
-          Либо начинаете проедать само тело.
-        </p>
-      </div>
-
-      <div class="list">
-        <article class="list-item">
-          <div class="list-index">01</div>
-          <div class="list-body">
-            <h2 class="list-title">Заморозка кэша</h2>
-            <p class="list-text">
-              Оборотные деньги вынимаются из кормящего дела и на годы закапываются в стройку, неликвид или активы.
-            </p>
-            <p class="list-beat">
-              В кассовый разрыв этот бетон приходится сливать по цене котлована.
-            </p>
-          </div>
-        </article>
-
-        <article class="list-item">
-          <div class="list-index">02</div>
-          <div class="list-body">
-            <h2 class="list-title">Синдром донора</h2>
-            <p class="list-text">
-              Владелец открывает вторые и третьи проекты — и превращает основное прибыльное дело в <button type="button" class="wiki-term" data-drawer="node-donor">бесплатного донора</button>.
-            </p>
-            <p class="list-beat">
-              Побочные ветки не живут самостоятельно ни месяца. Зато высасывают главную кассу и ваше внимание.
-            </p>
-          </div>
-        </article>
-
-        <article class="list-item">
-          <div class="list-index">03</div>
-          <div class="list-body">
-            <h2 class="list-title">Чужой этаж</h2>
-            <p class="list-text">
-              В отделе продаж годами сидят «свои люди» на окладах, а все крупные контракты всё равно закрываете вы сами.
-            </p>
-            <p class="list-beat">
-              Параллельно вы спускаетесь на <button type="button" class="wiki-term" data-drawer="node-floor">пятидесятидолларовые задачи</button> — и платите за них миллионами потерянного фокуса.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- BLOCK 3: MECHANICS (UNIFIED HAIRLINE LIST) -->
-    <section class="section">
-      <div class="section-head">
-        <span class="section-label">02 · Как устроена работа</span>
-        <button type="button" class="text-action" data-drawer="node-channel">Физика канала →</button>
-      </div>
-
-      <div class="prose">
-        <p>
-          В ваш продукт и отраслевую кухню я не лезу — свою нишу вы знаете лучше любого консультанта с улицы.
-        </p>
-        <p class="beat">
-          Моя работа — держать жёсткий <button type="button" class="wiki-term" data-drawer="node-channel">канал ограничений</button>, чтобы вы не срывали собственные стоп-лоссы.
-        </p>
-        <p>
-          1 личная сессия в неделю в закреплённый день. Все кадровые и деловые решения вы проводите строго своими руками.
-        </p>
-      </div>
-
-      <div class="list">
-        <div class="list-item">
-          <div class="list-index">Д1–60</div>
-          <div class="list-body">
-            <div class="list-title">Фаза I · Хирургия и зачистка (первые 60 дней)</div>
-            <p class="list-text">
-              До старта письменно фиксируем базу. В первые недели вы выходите со списком отсечений, проводите ревизию убыточных веток, штата и отдела продаж и своими руками убираете балласт.
-            </p>
-            <p class="list-beat">Возвращаем ваш фокус в стратегию и личное закрытие крупных сделок.</p>
-          </div>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-rule reveal">
+          <span class="eyebrow">Сделка на 12 месяцев · Строго 1-на-1</span>
+          <span class="hero-mark" aria-hidden="true">№ 00</span>
         </div>
 
-        <div class="list-item">
-          <div class="list-index">М3–12</div>
-          <div class="list-body">
-            <div class="list-title">Фаза II · Закрепление высоты (месяцы 3–12)</div>
-            <p class="list-text">
-              Удерживаем систему ограничений, чтобы на первых новых деньгах не случился откат в старую текучку и новые побочные проекты.
-            </p>
-            <p class="list-beat">Поднялись → закрепились → держите масштаб.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BLOCK 4: DEAL ECONOMICS (FOCAL CONTAINER 1) -->
-    <section class="section">
-      <div class="section-head">
-        <span class="section-label">03 · Экономика сделки</span>
-        <button type="button" class="text-action" data-drawer="calc-examples">Как считается база →</button>
+        <h1 class="h1 reveal">
+          <span class="nowrap">Для собственников,</span> чья оборотка уже была выше <span class="nowrap">$1,000,000</span> в&nbsp;год — <em>и&nbsp;села ниже.</em>
+        </h1>
       </div>
 
-      <div class="ledger">
-        <div class="ledger-row">
-          <div class="ledger-meta">
-            <div class="ledger-label">Фикс за 12 месяцев</div>
-            <div class="ledger-sub">без учёта IVA/НДС · старт после оплаты</div>
-          </div>
-          <div class="ledger-value">$10,000</div>
-        </div>
-
-        <div class="ledger-row">
-          <div class="ledger-meta">
-            <div class="ledger-label">Комиссия с роста</div>
-            <div class="ledger-sub">только с прироста выше письменной базы</div>
-          </div>
-          <div class="ledger-value accent">10%</div>
-        </div>
-
-        <div class="ledger-row">
-          <div class="ledger-meta">
-            <div class="ledger-label">Месяц в базе или ниже</div>
-            <div class="ledger-sub">база неприкосновенна</div>
-          </div>
-          <div class="ledger-value">$0</div>
-        </div>
-
-        <div class="ledger-foot">
-          <p class="beat">Сверх фикса я зарабатываю только тогда, когда вы выросли выше базы.</p>
-          <p class="ledger-note">
-            База фиксируется письменно до старта по модели бизнеса (фактическая выручка — для услуг; валовая маржа без списания личных расходов — для товарного бизнеса) с учётом сезонности.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- BLOCK 5: OPTIONAL BONUSES (UNIFIED HAIRLINE LIST) -->
-    <section class="section">
-      <div class="section-head">
-        <span class="section-label">04 · Бонусы при сотрудничестве</span>
-        <span class="section-hint">Если подходит нише</span>
-      </div>
-
-      <div class="list">
-        <article class="list-item">
-          <div class="list-index">01</div>
-          <div class="list-body">
-            <div class="list-head-row">
-              <h2 class="list-title">Партнёрский доступ SLSBMB</h2>
-              <button type="button" class="text-action" data-drawer="bonus-outreach">Как работает →</button>
+      <figure class="plate reveal">
+        <div class="wrap-wide">
+          <div class="plate-mat">
+            <div class="plate-frame">
+              <img
+                src="./images/engraving-escape.webp"
+                alt="Гравюра: отделение отработавшей первой ступени и выход корабля на чистую траекторию"
+                width="1572"
+                height="664"
+                class="plate-img"
+                fetchpriority="high"
+              />
             </div>
-            <p class="list-text">
-              Если компании нужен автономный холодный B2B-аутрич на английском (поиск ЛПР, партнёров и тест новых сегментов без нагрузки на основной домен) — даю партнёрские условия (−10% на Playbook и Sending Engine) и помогаю встроить канал в продажи.
-            </p>
-            <p class="list-beat">
-              Снимает до 90% холодной рутины и работает как рентген отдела продаж: на живых тёплых откликах сразу видно, кто реально закрывает сделки, а кто сидит на окладе без результата.
-            </p>
           </div>
-        </article>
+          <figcaption class="plate-caption">
+            <span class="plate-no" aria-hidden="true">Pl. I</span>
+            <span>Лист I · Отделение первой ступени</span>
+            <span class="caption-right">Балласт остаётся внизу</span>
+          </figcaption>
+        </div>
+      </figure>
 
-        <article class="list-item">
-          <div class="list-index">02</div>
-          <div class="list-body">
-            <h2 class="list-title">Закрытый контакт по B2B SEO</h2>
-            <p class="list-text">
-              Когда основное ядро зачищено от балласта и готово принимать объём — открывается прямой вход к проверенному партнёру по нестандартному B2B SEO (отдельная работа вне суммы фикса).
+      <div class="wrap">
+        <div class="intro prose">
+          <div class="intro-col">
+            <p class="lede reveal">
+              У рынка бывают спады.
+              Но чаще потеря миллиона в год —<br />это цена за то, что собственник полез заниматься не своим делом.
+            </p>
+
+            <p class="beat reveal">
+              Никакой мистики. Чистая управленческая методология:
+            </p>
+
+            <p class="mantra reveal">
+              <span class="nowrap">Убрать лишнее.</span><br />
+              <span class="nowrap">Добавить нужное.</span>
             </p>
           </div>
-        </article>
+
+          <div class="intro-col intro-col--right">
+            <p class="reveal">
+              Вы и без меня знаете, какая работа в вашем дне лишняя.
+              Проблема не в знаниях.
+            </p>
+
+            <p class="beat reveal">
+              Проблема в том, что без внешней фиксации стоп-лосса вы продолжаете кормить балласт — пока впереди не вырастает <span class="nowrap"><button type="button" class="wiki-term" data-drawer="node-wall">бетонная «Стена»</button>.</span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- BLOCK 6: ENTRY & PORTRAIT (FOCAL CONTAINER 2) -->
-    <section class="entry-card">
-      <div class="entry-top">
-        <img
-          src="./images/portrait-chair.webp"
-          alt="Александр Беспаликов — стратегическая сессия"
-          width="320"
-          height="320"
-          class="entry-portrait"
-          loading="lazy"
-        />
-        <div class="entry-intro">
-          <div class="eyebrow">05 · Вход в работу</div>
-          <h2 class="h2">Стратегическая сессия</h2>
-          <div class="axis">Результат → Реальность → Что мешает</div>
-          <p class="list-text">
-            Сначала короткий диалог на 5 вопросов прямо в Telegram — чтобы я видел цифры и конструкцию бизнеса ещё до звонка.
+    <!-- BLOCK 2: THREE HOLES -->
+    <section class="section" aria-labelledby="s1-title">
+      <div class="wrap section-grid">
+        <header class="section-aside reveal">
+          <span class="section-num" aria-hidden="true">01</span>
+          <h2 class="section-label" id="s1-title"><span class="sr-only">01 · </span>Три дыры, которые держат бизнес внизу</h2>
+        </header>
+
+        <div class="section-main">
+          <div class="prose prose--wide reveal">
+            <p>Ваш бизнес уже умеет делать деньги — один раз вы эту планку брали.</p>
+            <p class="beat statement">
+              Вы либо пополняете тело вклада и живёте на процент.
+              Либо начинаете проедать само тело.
+            </p>
+          </div>
+
+          <div class="exhibits">
+            <article class="exhibit reveal">
+              <div class="exhibit-index">01</div>
+              <h3 class="exhibit-title">Заморозка кэша</h3>
+              <p class="list-text">
+                Оборотные деньги вынимаются из кормящего дела и на годы закапываются в стройку, неликвид или активы.
+              </p>
+              <p class="list-beat">
+                В кассовый разрыв этот бетон приходится сливать по цене котлована.
+              </p>
+            </article>
+
+            <article class="exhibit reveal">
+              <div class="exhibit-index">02</div>
+              <h3 class="exhibit-title">Синдром донора</h3>
+              <p class="list-text">
+                Владелец открывает вторые и третьи проекты — и превращает основное прибыльное дело в <button type="button" class="wiki-term" data-drawer="node-donor">бесплатного донора</button>.
+              </p>
+              <p class="list-beat">
+                Побочные ветки не живут самостоятельно ни месяца. Зато высасывают главную кассу и ваше внимание.
+              </p>
+            </article>
+
+            <article class="exhibit reveal">
+              <div class="exhibit-index">03</div>
+              <h3 class="exhibit-title">Чужой этаж</h3>
+              <p class="list-text">
+                В отделе продаж годами сидят «свои люди» на окладах, а все крупные контракты всё равно закрываете вы сами.
+              </p>
+              <p class="list-beat">
+                Параллельно вы спускаетесь на <button type="button" class="wiki-term" data-drawer="node-floor">пятидесятидолларовые задачи</button> — и платите за них миллионами потерянного фокуса.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: MECHANICS -->
+    <section class="section" aria-labelledby="s2-title">
+      <div class="wrap section-grid">
+        <header class="section-aside reveal">
+          <span class="section-num" aria-hidden="true">02</span>
+          <h2 class="section-label" id="s2-title"><span class="sr-only">02 · </span>Как устроена работа</h2>
+          <button type="button" class="text-action" data-drawer="node-channel">Физика канала <span aria-hidden="true">→</span></button>
+        </header>
+
+        <div class="section-main">
+          <div class="prose prose--wide reveal">
+            <p>
+              В ваш продукт и отраслевую кухню я не лезу — свою нишу вы знаете лучше любого консультанта с улицы.
+            </p>
+            <p class="beat statement">
+              Моя работа — держать жёсткий <span class="nowrap"><button type="button" class="wiki-term" data-drawer="node-channel">канал ограничений</button>,</span> чтобы вы не срывали собственные стоп-лоссы.
+            </p>
+            <p>
+              1 личная сессия в неделю в закреплённый день. Все кадровые и деловые решения вы проводите строго своими руками.
+            </p>
+          </div>
+
+          <!-- 12-month axis: phase I = 2 months, phase II = 10 months -->
+          <div class="timeline reveal" aria-hidden="true">
+            <div class="timeline-track">
+              <span class="tl-cell is-p1"></span><span class="tl-cell is-p1"></span>
+              <span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span>
+              <span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span><span class="tl-cell"></span>
+            </div>
+            <div class="timeline-scale">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+              <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            </div>
+          </div>
+
+          <div class="phases">
+            <div class="phase phase--one reveal">
+              <div class="phase-index">Д1–60</div>
+              <h3 class="phase-title">Фаза I · Хирургия и зачистка (первые 60 дней)</h3>
+              <p class="list-text">
+                До старта письменно фиксируем базу. В первые недели вы выходите со списком отсечений, проводите ревизию убыточных веток, штата и отдела продаж и своими руками убираете балласт.
+              </p>
+              <p class="list-beat">Возвращаем ваш фокус в стратегию и личное закрытие крупных сделок.</p>
+            </div>
+
+            <div class="phase phase--two reveal">
+              <div class="phase-index">М3–12</div>
+              <h3 class="phase-title">Фаза II · Закрепление высоты (месяцы 3–12)</h3>
+              <p class="list-text">
+                Удерживаем систему ограничений, чтобы на первых новых деньгах не случился откат в старую текучку и новые побочные проекты.
+              </p>
+              <p class="list-beat">Поднялись → закрепились → держите масштаб.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: DEAL ECONOMICS -->
+    <section class="section section--ledger" aria-labelledby="s3-title">
+      <div class="wrap section-grid">
+        <header class="section-aside reveal">
+          <span class="section-num" aria-hidden="true">03</span>
+          <h2 class="section-label" id="s3-title"><span class="sr-only">03 · </span>Экономика сделки</h2>
+          <button type="button" class="text-action" data-drawer="calc-examples">Как считается база <span aria-hidden="true">→</span></button>
+        </header>
+
+        <div class="section-main">
+          <div class="ledger reveal">
+            <div class="ledger-cols">
+              <div class="ledger-cell">
+                <div class="ledger-value">$10,000</div>
+                <div class="ledger-meta">
+                  <div class="ledger-label">Фикс за 12 месяцев</div>
+                  <div class="ledger-sub">без учёта IVA/НДС · старт после оплаты</div>
+                </div>
+              </div>
+
+              <div class="ledger-cell ledger-cell--accent">
+                <div class="ledger-value accent">10%</div>
+                <div class="ledger-meta">
+                  <div class="ledger-label">Комиссия с роста</div>
+                  <div class="ledger-sub">только с прироста выше письменной базы</div>
+                </div>
+              </div>
+
+              <div class="ledger-cell">
+                <div class="ledger-value">$0</div>
+                <div class="ledger-meta">
+                  <div class="ledger-label">Месяц в базе или ниже</div>
+                  <div class="ledger-sub">база неприкосновенна</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-foot">
+              <p class="beat">Сверх фикса я зарабатываю только тогда, когда вы выросли выше базы.</p>
+              <p class="ledger-note">
+                База фиксируется письменно до старта по модели бизнеса (фактическая выручка — для услуг; валовая маржа без списания личных расходов — для товарного бизнеса) с учётом сезонности.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: OPTIONAL BONUSES -->
+    <section class="section" aria-labelledby="s4-title">
+      <div class="wrap section-grid">
+        <header class="section-aside reveal">
+          <span class="section-num" aria-hidden="true">04</span>
+          <h2 class="section-label" id="s4-title"><span class="sr-only">04 · </span>Бонусы при сотрудничестве</h2>
+          <span class="section-hint">Если подходит нише</span>
+        </header>
+
+        <div class="section-main">
+          <div class="bonuses">
+            <article class="bonus reveal">
+              <div class="bonus-head">
+                <span class="bonus-index">01</span>
+                <button type="button" class="text-action" data-drawer="bonus-outreach">Как работает <span aria-hidden="true">→</span></button>
+              </div>
+              <h3 class="bonus-title">Партнёрский доступ SLSBMB</h3>
+              <p class="list-text">
+                Если компании нужен автономный холодный B2B-аутрич на английском (поиск ЛПР, партнёров и тест новых сегментов без нагрузки на основной домен) — даю партнёрские условия (−10% на Playbook и Sending Engine) и помогаю встроить канал в продажи.
+              </p>
+              <p class="list-beat">
+                Снимает до 90% холодной рутины и работает как рентген отдела продаж: на живых тёплых откликах сразу видно, кто реально закрывает сделки, а кто сидит на окладе без результата.
+              </p>
+            </article>
+
+            <article class="bonus reveal">
+              <div class="bonus-head">
+                <span class="bonus-index">02</span>
+              </div>
+              <h3 class="bonus-title">Закрытый контакт по B2B SEO</h3>
+              <p class="list-text">
+                Когда основное ядро зачищено от балласта и готово принимать объём — открывается прямой вход к проверенному партнёру по нестандартному B2B SEO (отдельная работа вне суммы фикса).
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 6: ENTRY & PORTRAIT -->
+    <section class="entry" id="entry" aria-labelledby="entry-title">
+      <div class="wrap entry-grid">
+        <figure class="entry-figure reveal">
+          <div class="entry-mat">
+            <img
+              src="./images/portrait-chair.webp"
+              alt="Александр Беспаликов — стратегическая сессия"
+              width="1024"
+              height="1024"
+              class="entry-portrait"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="plate-caption">
+            <span class="plate-no" aria-hidden="true">Pl. II</span>
+            <span>Александр Беспаликов</span>
+          </figcaption>
+        </figure>
+
+        <div class="entry-body">
+          <div class="entry-intro reveal">
+            <div class="eyebrow"><span class="eyebrow-num">05</span> · Вход в работу</div>
+            <h2 class="h2" id="entry-title">Стратегическая сессия</h2>
+            <div class="axis" aria-label="Результат → Реальность → Что мешает">
+              <span class="axis-step">Результат</span>
+              <span class="axis-arrow" aria-hidden="true">→</span>
+              <span class="axis-step">Реальность</span>
+              <span class="axis-arrow" aria-hidden="true">→</span>
+              <span class="axis-step">Что мешает</span>
+            </div>
+            <p class="list-text entry-lead">
+              Сначала короткий диалог на 5 вопросов прямо в Telegram — чтобы я видел цифры и конструкцию бизнеса ещё до звонка.
+            </p>
+          </div>
+
+          <div class="prose reveal">
+            <p>
+              Если годами разменивать масштаб на пятидесятидолларовые задачи и чужие проекты,<br />
+              однажды просыпаешься в чужой жизни — как на заплыве в хоккейной снаряге.
+            </p>
+            <p class="beat">
+              После сессии — либо идём в работу на 12 месяцев, либо расходимся до следующего раза.
+            </p>
+          </div>
+
+          <div class="cta-wrap reveal">
+            <a
+              href="https://t.me/alexanderbespalikov"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn"
+            >
+              <span>Написать в Telegram для записи</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <div class="cta-meta">
+              <span>@alexanderbespalikov · 5 вопросов до сессии экономят 30 мин</span>
+              <a href="mailto:a@bespalikov.com" class="mail-link">a@bespalikov.com</a>
+            </div>
+          </div>
+
+          <p class="disclaimer">
+            Миллион в год и срок возврата к прежним показателям не гарантируются. Фазы работы описывают порядок сопровождения, а не расписание результатов. Услуга оказывается строго в формате B2B (obligación de medios, CNAE 7022) и не является финансовой, инвестиционной или юридической консультацией.
           </p>
         </div>
       </div>
-
-      <div class="prose">
-        <p>
-          Если годами разменивать масштаб на пятидесятидолларовые задачи и чужие проекты, однажды просыпаешься в чужой жизни — как на заплыве в хоккейной снаряге.
-        </p>
-        <p class="beat">
-          После сессии — либо идём в работу на 12 месяцев, либо расходимся до следующего раза.
-        </p>
-      </div>
-
-      <div class="cta-wrap">
-        <a
-          href="https://t.me/alexanderbespalikov"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="cta-btn"
-        >
-          <span>Написать в Telegram для записи</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <div class="cta-meta">
-          <span>@alexanderbespalikov · 5 вопросов до сессии экономят 30 мин</span>
-          <a href="mailto:a@bespalikov.com" class="mail-link">a@bespalikov.com</a>
-        </div>
-      </div>
-
-      <p class="disclaimer">
-        Миллион в год и срок возврата к прежним показателям не гарантируются. Фазы работы описывают порядок сопровождения, а не расписание результатов. Услуга оказывается строго в формате B2B (obligación de medios, CNAE 7022) и не является финансовой, инвестиционной или юридической консультацией.
-      </p>
     </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-mark" aria-hidden="true">Убрать лишнее. Добавить нужное.</div>
       <div class="footer-top">
-        <div>Александр Беспаликов · Servicios de consultoría y seguimiento empresarial (CNAE 7022 · España · B2B)</div>
+        <div class="footer-entity">Александр Беспаликов · Servicios de consultoría y seguimiento empresarial (CNAE 7022 · España · B2B)</div>
         <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Переключить тему">
+          <span class="theme-dot" aria-hidden="true"></span>
           <span id="theme-label">Светлая тема</span>
         </button>
       </div>
@@ -350,12 +422,12 @@
         <button type="button" data-drawer="legal-aviso">Aviso Legal</button>
         <button type="button" data-drawer="legal-cookies">Cookies</button>
       </nav>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
-  <!-- INTERACTIVE BOTTOM-SHEET / MODAL DRAWER -->
+  <!-- INTERACTIVE BOTTOM-SHEET / SIDE DRAWER -->
   <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="drawer-panel">
+    <div class="drawer-panel" tabindex="-1">
       <div class="drawer-handle" aria-hidden="true"></div>
       <div class="drawer-head">
         <div>
