@@ -301,7 +301,10 @@ button:hover .arrow { transform: translateX(4px); }
 }
 @media (max-width: 560px) {
   :root { --topbar-h: 58px; }
-  .author-role { display: none; }
+  .topbar-right { display: none; }
+  .author { gap: 10px; }
+  .author-avatar { width: 32px; height: 32px; }
+  .author-role { font-size: clamp(8.8px, 2.5vw, 10.5px); letter-spacing: -0.015em; }
   .slot-indicator { display: none; }
 }
 
@@ -324,8 +327,8 @@ button:hover .arrow { transform: translateX(4px); }
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(31px, 7vw, 108px);
-  line-height: 1.02;
+  font-size: clamp(30px, 6.2vw, 94px);
+  line-height: 1.03;
   letter-spacing: -0.022em;
   color: var(--text);
   font-variant-numeric: lining-nums;
@@ -429,15 +432,21 @@ button:hover .arrow { transform: translateX(4px); }
 }
 .hero-rule .eyebrow {
   white-space: nowrap;
-  font-size: clamp(9.5px, 2.7vw, 11.5px);
-  letter-spacing: clamp(0.05em, 0.7vw, 0.12em);
+  font-size: clamp(9.5px, 2.3vw, 11.5px);
+  letter-spacing: clamp(0.05em, 0.5vw, 0.12em);
 }
 .hero-mark { color: var(--subtle); white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 720px) {
+  .hero-rule .eyebrow {
+    white-space: normal;
+    line-height: 1.5;
+  }
+}
 @media (max-width: 560px) {
   .hero-mark { display: none; }
 }
 
-.hero .h1 { max-width: 19ch; }
+.hero .h1 { max-width: 21ch; }
 
 /* Plate (engraving) */
 .plate {
@@ -742,6 +751,33 @@ button:hover .arrow { transform: translateX(4px); }
 }
 .phase--one { border-top: 1px solid var(--accent); }
 
+/* Accent outtake at the foot of each phase */
+.phase .list-text { margin-bottom: 6px; }
+.phase-title { font-variant-numeric: lining-nums; }
+.phase .list-beat {
+  position: relative;
+  margin-top: auto;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--hair);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(21px, 1.9vw, 25px);
+  line-height: 1.18;
+  letter-spacing: -0.008em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.phase .list-beat::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
 @media (min-width: 900px) {
   .phases {
     grid-template-columns: 1fr 1fr;
@@ -808,6 +844,10 @@ button:hover .arrow { transform: translateX(4px); }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .ledger-value.accent { color: var(--accent); }
+.ledger-value--word {
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
 
 @media (min-width: 760px) {
   .ledger-cols { grid-template-columns: repeat(3, 1fr); }
@@ -818,7 +858,7 @@ button:hover .arrow { transform: translateX(4px); }
     padding: clamp(28px, 3vw, 44px) clamp(22px, 2.4vw, 36px) clamp(26px, 2.6vw, 36px);
   }
   .ledger-cell + .ledger-cell { border-top: none; border-left: 1px solid var(--hair); }
-  .ledger-cell .ledger-value { order: 1; font-size: clamp(56px, 6.4vw, 104px); }
+  .ledger-cell .ledger-value { order: 1; font-size: clamp(52px, 6vw, 96px); }
   .ledger-cell .ledger-meta {
     order: 2;
     padding-top: 18px;
@@ -883,6 +923,241 @@ button:hover .arrow { transform: translateX(4px); }
     gap: clamp(28px, 3vw, 48px);
   }
   .bonus { padding-bottom: 0; }
+}
+
+/* =========================  DOSSIERS (NDA)  ========================= */
+.dossiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.dossier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--hair-strong);
+}
+
+.dossier::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.dossier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.dossier-stamp {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dossier-code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.numero {
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-right: 0.08em;
+}
+
+.dossier-title {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.3vw, 32px);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.dossier-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  opacity: 0.85;
+  padding: 10px 12px;
+  background: var(--bg-raised);
+  border-left: 1px solid var(--accent);
+}
+
+.dossier-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.dossier-status {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Flagship dossier — museum label + figure ledger */
+.dossier--flagship {
+  border-color: var(--border-strong);
+  background:
+    linear-gradient(180deg, var(--accent-soft), transparent 42%),
+    var(--surface);
+}
+.dossier--flagship::before { width: 96px; }
+.dossier--flagship::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  border: solid var(--accent);
+  border-width: 0 1px 1px 0;
+  pointer-events: none;
+}
+
+.flagship-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.flagship-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dossier-title--lg {
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.018em;
+}
+
+.flagship-copy .list-beat {
+  padding-left: 14px;
+  border-left: 1px solid var(--hair-strong);
+}
+
+.metrics {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hair);
+}
+
+.metric {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.metric:last-child { border-bottom: none; padding-bottom: 4px; }
+
+.metric dd { margin: 0; }
+
+.metric-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.metric-figure {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(32px, 9vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.metric-arrow {
+  display: inline-block;
+  margin: 0 0.16em;
+  font-size: 0.62em;
+  color: var(--accent);
+  transform: translateY(-0.12em);
+}
+
+.metric-unit {
+  margin-left: 0.3em;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.metric-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.metric--accent .metric-figure {
+  color: var(--accent);
+  font-style: italic;
+}
+
+@media (min-width: 900px) {
+  .dossiers {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .dossier { padding: 30px 30px 26px; }
+  .dossier--flagship {
+    grid-column: 1 / -1;
+    padding: 34px 36px 32px;
+  }
+  .flagship-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+  .metrics {
+    border-top: none;
+    border-left: 1px solid var(--hair);
+    padding-left: clamp(24px, 3vw, 44px);
+  }
+  .metric:first-child { padding-top: 4px; }
+  .metric-figure { font-size: clamp(38px, 3.3vw, 50px); }
 }
 
 /* =========================  ENTRY  ========================= */
@@ -1312,6 +1587,47 @@ button:hover .arrow { transform: translateX(4px); }
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 .drawer-chip:hover { background: var(--accent); color: var(--bg); }
+
+/* Before → after ledger inside dossier drawers */
+.drawer-body .d-rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hair-strong);
+  background: var(--surface);
+}
+.drawer-body .d-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.drawer-body .d-row + .d-row { border-top: 1px solid var(--hair); }
+.drawer-body .d-row-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.drawer-body .d-row-from,
+.drawer-body .d-row-to {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.drawer-body .d-row-from { color: var(--muted); }
+.drawer-body .d-row-to { color: var(--text); }
+.drawer-body .d-row-arrow { color: var(--accent); font-size: 13px; }
+@media (max-width: 420px) {
+  .drawer-body .d-row { grid-template-columns: auto auto 1fr; }
+  .drawer-body .d-row-label { grid-column: 1 / -1; }
+  .drawer-body .d-row-to { text-align: left; }
+}
 
 /* =========================  MOTION  ========================= */
 .js .reveal {
