@@ -1399,9 +1399,10 @@ button:hover .arrow { transform: translateX(4px); }
   margin: 18px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--hair);
-  font-size: 13.5px;
-  line-height: 1.58;
-  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text);
+  opacity: 0.84;
 }
 
 .session-terms {
