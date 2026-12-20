@@ -2141,6 +2141,128 @@ button:hover .arrow { transform: translateX(4px); }
   max-width: 52ch;
 }
 
+/* =========================  QA PASS · 2026-12-20  ========================= */
+
+/* Typographic wrapping: balanced display lines, no orphans in body copy */
+.h2, .dossier-title, .exhibit-title, .phase-title, .ledger-label, .ledger-sub,
+.ledger-foot .beat, .dossier-figure-note, .metric-note, .finale-line--one,
+.finale-line--sculpt, .hero-cta-meta, .session-terms span, .eyebrow,
+.diy-card-title, .mobile-dock-title {
+  text-wrap: balance;
+}
+.prose p, .list-text, .list-beat, .entry-thesis, .entry-lead, .track-rule-text,
+.author-track, .diy-card-sub, .ledger-note, .finale-line--three, .lede {
+  text-wrap: pretty;
+}
+
+/* Hero H1 — one phrase per block at every width, each block balanced */
+.h1-line { display: block; text-wrap: balance; }
+@media (min-width: 700px) {
+  .hero .h1 {
+    max-width: none;
+    font-size: clamp(40px, 5.4vw, 80px);
+    line-height: 1.02;
+  }
+  .h1-line + .h1-line { margin-top: 0.02em; }
+}
+@media (max-width: 699px) {
+  .hero .h1 {
+    font-size: clamp(31px, 8.6vw, 44px);
+    line-height: 1.06;
+  }
+}
+
+/* Block 03 — compact two-line heads on the paired cards */
+@media (min-width: 900px) {
+  .dossier:not(.dossier--flagship):not(.dossier--wide) .dossier-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .dossier:not(.dossier--flagship):not(.dossier--wide) .dossier-code { text-align: left; }
+}
+.dossier-code { white-space: nowrap; }
+
+/* Block 03 — Dossier №04: museum two-column composition on desktop */
+@media (min-width: 900px) {
+  .dossier--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head  head"
+      "title meta"
+      "fig   text"
+      "fig   beat"
+      "foot  foot";
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: clamp(36px, 4vw, 64px);
+    row-gap: 16px;
+    align-items: start;
+    padding: 34px 36px 30px;
+    background:
+      linear-gradient(90deg, var(--accent-soft), transparent 46%),
+      var(--surface);
+  }
+  .dossier--wide > .dossier-head  { grid-area: head; }
+  .dossier--wide > .dossier-title { grid-area: title; font-size: clamp(28px, 2.5vw, 36px); line-height: 1.05; }
+  .dossier--wide > .dossier-meta  { grid-area: meta; align-self: end; }
+  .dossier--wide > .list-text     { grid-area: text; }
+  .dossier--wide > .list-beat     { grid-area: beat; }
+  .dossier--wide > .dossier-foot  { grid-area: foot; margin-top: 8px; }
+  .dossier--wide > .dossier-figure {
+    grid-area: fig;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--hair);
+  }
+  .dossier--wide .dossier-figure-value { font-size: clamp(42px, 3.7vw, 56px); }
+  .dossier--wide .dossier-figure-note { max-width: 30ch; line-height: 1.6; }
+}
+
+/* Block 04 — ledger on phones: value on top, caption below (no squeezing) */
+@media (max-width: 759px) {
+  .ledger-cell {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 20px 22px;
+  }
+  .ledger-cell .ledger-value { order: 1; font-size: clamp(42px, 12vw, 54px); }
+  .ledger-cell .ledger-meta {
+    order: 2;
+    padding-top: 14px;
+    border-top: 1px solid var(--hair);
+  }
+}
+
+/* Block 05 — axis becomes a vertical procedure on phones */
+@media (max-width: 600px) {
+  .axis {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .axis-step { white-space: normal; font-size: 10.5px; letter-spacing: 0.08em; }
+  .axis-arrow {
+    transform: rotate(90deg);
+    margin-left: 14px;
+    line-height: 1;
+  }
+}
+
+/* Mobile dock kicker always on one line */
+@media (max-width: 420px) {
+  .mobile-dock-kicker {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-dock-copy { min-width: 0; }
+}
+
 /* =========================  MOTION  ========================= */
 .js .reveal {
   opacity: 0;
