@@ -2263,6 +2263,64 @@ button:hover .arrow { transform: translateX(4px); }
   .mobile-dock-copy { min-width: 0; }
 }
 
+/* Compact Block 02 channel module + accented sub-lines */
+.section-main--compact {
+  gap: clamp(28px, 3.6vw, 44px);
+}
+.channel-module {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.tl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-tag::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: 1px solid var(--hair-strong);
+  flex-shrink: 0;
+}
+.tl-tag--p1 { color: var(--text); }
+.tl-tag--p1::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.nowrap {
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+}
+.channel-card {
+  margin-top: 6px;
+}
+.author-track-beat {
+  display: block;
+  margin-top: 10px;
+  color: var(--text);
+  font-weight: 500;
+}
+.entry-lead-sub {
+  margin-top: -6px !important;
+  max-width: 52ch;
+}
+.entry-thesis--beat {
+  color: var(--text);
+  font-weight: 500;
+  margin-top: -10px !important;
+}
+
 /* =========================  MOTION  ========================= */
 .js .reveal {
   opacity: 0;
