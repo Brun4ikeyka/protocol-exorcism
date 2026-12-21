@@ -432,9 +432,29 @@
   const drawerLinks = document.getElementById("drawer-links");
   const drawerClose = document.getElementById("drawer-close");
 
+  const DRAWER_LABELS = {
+    "node-wall": "Стена",
+    "node-partner": "Партнёры",
+    "node-donor": "Синдром донора",
+    "node-floor": "Чужой этаж",
+    "node-channel": "Физика канала",
+    "node-examples": "Калибр узла",
+    "case-creator-01": "Досье №01",
+    "case-dental-02": "Досье №02",
+    "case-nda-01": "Досье №03",
+    "case-nda-03": "Досье №04",
+    "node-diy": "«Я сам»"
+  };
+  const pageOpenedAt = Date.now();
+  const openedDrawers = [];
+
   function openDrawer(key) {
     const item = DRAWER_DATA[key];
     if (!item) return;
+
+    if (DRAWER_LABELS[key] && !openedDrawers.includes(DRAWER_LABELS[key])) {
+      openedDrawers.push(DRAWER_LABELS[key]);
+    }
 
     drawerKicker.textContent = item.kicker;
     drawerTitle.textContent = item.title;
@@ -570,6 +590,60 @@
     const current = document.documentElement.getAttribute("data-theme") || "ink";
     applyTheme(current === "ink" ? "paper" : "ink");
   });
+
+  // Zero-cookie click & session bridge to @bespalikov_site_bot radar
+  const mainTgCta = document.getElementById("main-tg-cta");
+  const directTgDm = document.getElementById("direct-tg-dm");
+  const clickId = (
+    Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 8)
+  ).replace(/[^a-z0-9]/gi, "").slice(0, 12);
+
+  function detectTrafficSource() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const utm = sp.get("utm_source") || sp.get("ref") || sp.get("s");
+      if (utm) return utm.trim().slice(0, 60);
+      if (document.referrer) {
+        const host = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (host && !host.includes("bespalikov.com") && host !== "127.0.0.1" && host !== "localhost") {
+          return host.slice(0, 60);
+        }
+      }
+    } catch (_) {}
+    return "direct";
+  }
+
+  function pingTgRadar(target, cid) {
+    const payload = JSON.stringify({
+      click_id: cid,
+      target,
+      source: detectTrafficSource(),
+      sec_on_site: Math.max(0, Math.round((Date.now() - pageOpenedAt) / 1000)),
+      drawers: openedDrawers.join(", ")
+    });
+    const endpoint = "https://studio.bespalikov.com/api/public/tg-click";
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(endpoint, blob)) return;
+      }
+      fetch(endpoint, {
+        method: "POST",
+        body: payload,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        keepalive: true,
+        mode: "cors"
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  if (mainTgCta && clickId) {
+    mainTgCta.href = `https://t.me/bespalikov_site_bot?start=s_${clickId}`;
+    mainTgCta.addEventListener("click", () => pingTgRadar("bot", clickId));
+  }
+  if (directTgDm && clickId) {
+    directTgDm.addEventListener("click", () => pingTgRadar("dm", `${clickId}_dm`));
+  }
 
   // Quiet reveal on scroll (content stays visible without JS / with reduced motion)
   const revealEls = document.querySelectorAll(".reveal");
