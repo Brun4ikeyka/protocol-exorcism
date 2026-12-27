@@ -2431,17 +2431,6 @@ button:hover .arrow { transform: translateX(4px); }
   color: var(--text);
   text-wrap: balance;
 }
-.owner-quote-wink {
-  display: inline-block;
-  margin-left: 0.04em;
-  font-family: var(--mono);
-  font-style: normal;
-  font-weight: 500;
-  font-size: 0.5em;
-  letter-spacing: 0.02em;
-  color: var(--accent);
-  transform: translateY(-0.22em);
-}
 .diagnosis { margin-top: 2px !important; }
 
 /* =========================  MOTION  ========================= */
