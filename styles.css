@@ -2403,21 +2403,12 @@ button:hover .arrow { transform: translateX(4px); }
 }
 .drawer-title { text-wrap: balance; }
 
-/* Owner's own words — museum quotation with a gold notch on the rule */
+/* Owner's own words — museum quotation with full-height gold rule */
 .owner-quote {
   position: relative;
   margin: 8px 0 2px;
   padding: 4px 0 4px clamp(16px, 1.6vw, 22px);
-  border-left: 1px solid var(--hair-strong);
-}
-.owner-quote::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 0;
-  width: 1px;
-  height: 30px;
-  background: var(--accent);
+  border-left: 2px solid var(--accent);
 }
 .owner-quote p {
   margin: 0;
