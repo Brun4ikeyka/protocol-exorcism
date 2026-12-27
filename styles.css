@@ -2192,14 +2192,18 @@ button:hover .arrow { transform: translateX(4px); }
 
 /* Typographic wrapping: balanced display lines, no orphans in body copy */
 .h2, .dossier-title, .exhibit-title, .phase-title, .ledger-label, .ledger-sub,
-.ledger-foot .beat, .dossier-figure-note, .metric-note, .finale-line--one,
+.ledger-foot .beat, .dossier-figure-note, .metric-note,
 .finale-line--sculpt, .hero-cta-meta, .session-terms span, .eyebrow,
 .diy-card-title, .mobile-dock-title {
   text-wrap: balance;
 }
 .prose p, .list-text, .list-beat, .entry-thesis, .entry-lead, .track-rule-text,
-.author-track, .diy-card-sub, .ledger-note, .finale-line--three, .lede {
+.author-track, .diy-card-sub, .ledger-note, .finale-line--one, .finale-line--three, .lede,
+#drawer-body p {
   text-wrap: pretty;
+}
+@media (max-width: 767px) {
+  .br-desk { display: none; }
 }
 
 /* Hero H1 — one phrase per block at every width, each block balanced */

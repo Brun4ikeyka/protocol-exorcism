@@ -18,7 +18,7 @@
     },
     "node-partner": {
       kicker: "Дыра 01 · Партнёры и ближний контур",
-      title: "Пять звоночков и домашнее вымывание кассы",
+      title: "Пять звоночков и вымывание кассы на дорогие хотелки",
       blocks: [
         { type: "callout", text: "В половине крахов бизнес добивает токсичный партнёр, во второй половине — домашняя диверсия." },
         { type: "accent", text: "Но в 100% случаев автор краха — сам собственник." },
@@ -93,7 +93,7 @@
       blocks: [
         { type: "callout", text: "Консультанты, агентства и интеграторы всегда продают надстройку — новый отдел, воронку, регламенты, подрядчиков." },
         { type: "p", text: "Надстройка стоит дороже самой проблемы, а иногда и всего бизнеса. Не нужно покупать второй двигатель, пока машина едет на затянутом ручнике." },
-        { type: "accent", text: "С деньгами и вниманием работает физика воды: без жёстких берегов любой поток растекается в мелкую лужу." },
+        { type: "accent", text: "С деньгами и вниманием работает физика воды: без жёстких берегов любой поток растекается в\u00A0мелкую\u00A0лужу." },
         { type: "p", text: "Лишние люди на окладах, мёртвые ветки, токсичный партнёр и возня в задачах за $50 держатся только на внутреннем тормозе самого владельца." },
 
         { type: "heading", text: "Этап I · Дни 1–14 (Недели 1–2)" },
@@ -126,7 +126,7 @@
         { type: "heading", text: "2. Балласт на окладах и работа на чужом этаже" },
         { type: "p", text: "Дармоеды в продажах и обслуге едят ФОТ, пока вы тушите задачи за $50 и боитесь резать из ложного благородства." },
         { type: "callout", text: "Срезанный ФОТ обычно окупает весь цикл работы уже в первые недели." },
-        { type: "heading", text: "3. Ветка-донор или токсичный партнёрский узел" },
+        { type: "heading", text: "3. Ветка-донор или токсичный партнёр" },
         { type: "p", text: "Второй проект, замороженный актив или перекошенное партнёрство, высасывающее кассу ядра и половину вашей нервной системы." },
         { type: "accent", text: "Решили быстрее 60 дней — не тянем часы: работа закрыта либо вход в Закрытый годовой контур." }
       ],
@@ -449,6 +449,21 @@
   const pageOpenedAt = Date.now();
   const openedDrawers = [];
 
+  function typograph(raw) {
+    if (!raw) return "";
+    // Split out HTML tags so attributes remain untouched
+    return raw.split(/(<[^>]+>)/g).map((chunk) => {
+      if (chunk.startsWith("<")) return chunk;
+      return chunk
+        .replace(/ —/g, "\u00A0—")
+        .replace(/ ·/g, "\u00A0·")
+        .replace(/(см\.|Досье|Этап|ст\.|п\.) /g, "$1\u00A0")
+        .replace(/(\d) (дней|дня|недель|недели|месяцев|месяца|мес|лет|года|год|раз|раза|актива|активов|минут|мин|часов|человек|человека|млн)\b/g, "$1\u00A0$2")
+        .replace(/ (же|ли|бы)(?=[\s.,:;!?»)—])/g, "\u00A0$1")
+        .replace(/(^|[\s(«])(в|во|к|с|со|у|о|об|и|а|но|не|ни|на|за|по|из|от|до) (?=[^\s<]{1,13}(?:[\s.,:;!?»)<]|$))/gi, "$1$2\u00A0");
+    }).join("");
+  }
+
   function openDrawer(key) {
     const item = DRAWER_DATA[key];
     if (!item) return;
@@ -457,20 +472,21 @@
       openedDrawers.push(DRAWER_LABELS[key]);
     }
 
-    drawerKicker.textContent = item.kicker;
-    drawerTitle.textContent = item.title;
+    drawerKicker.textContent = typograph(item.kicker);
+    drawerTitle.textContent = typograph(item.title);
     drawerBody.innerHTML = item.blocks.map((b) => {
-      if (b.type === "accent") return `<p class="d-accent">${b.text}</p>`;
-      if (b.type === "callout") return `<p class="d-callout">${b.text}</p>`;
-      if (b.type === "beat") return `<p class="d-beat">${b.text}</p>`;
-      if (b.type === "heading") return `<p class="d-heading">${b.text}</p>`;
-      if (b.type === "meta") return `<p class="d-meta">${b.text}</p>`;
+      const t = typograph(b.text || "");
+      if (b.type === "accent") return `<p class="d-accent">${t}</p>`;
+      if (b.type === "callout") return `<p class="d-callout">${t}</p>`;
+      if (b.type === "beat") return `<p class="d-beat">${t}</p>`;
+      if (b.type === "heading") return `<p class="d-heading">${t}</p>`;
+      if (b.type === "meta") return `<p class="d-meta">${t}</p>`;
       if (b.type === "rows") {
         return `<div class="d-rows">` + b.rows.map((r) =>
-          `<div class="d-row"><span class="d-row-label">${r.label}</span><span class="d-row-from">${r.from}</span><span class="d-row-arrow" aria-hidden="true">→</span><span class="d-row-to">${r.to}</span></div>`
+          `<div class="d-row"><span class="d-row-label">${typograph(r.label)}</span><span class="d-row-from">${typograph(r.from)}</span><span class="d-row-arrow" aria-hidden="true">→</span><span class="d-row-to">${typograph(r.to)}</span></div>`
         ).join("") + `</div>`;
       }
-      return `<p>${b.text}</p>`;
+      return `<p>${t}</p>`;
     }).join("");
 
     if (drawerCta) {
