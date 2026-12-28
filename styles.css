@@ -2454,6 +2454,54 @@ button:hover .arrow { transform: translateX(4px); }
   .dossier:not(.dossier--flagship) .dossier-title { font-size: clamp(23px, 6.6vw, 27px); }
 }
 
+/* =========================  INTRO ON THE AXIS · 2026-12-28  ========================= */
+/* Under Pl. I the intro sits on the same rails as every .section-grid below:
+   the owner's quote in the 3fr aside, diagnosis + CTA on the 9fr reading axis. */
+.intro--axis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-top: clamp(44px, 5.5vw, 88px);
+}
+.intro--axis .intro-aside,
+.intro--axis .intro-main { min-width: 0; }
+.intro--axis .intro-main { gap: 18px; }
+
+.intro--axis .owner-quote { margin: 0; }
+.intro--axis .owner-quote p { font-size: clamp(30px, 7.4vw, 38px); }
+
+.intro--axis .diagnosis {
+  margin: 0 !important;
+  max-width: 30ch !important;
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.intro--axis .intro-main > p:not(.diagnosis) { max-width: 54ch; }
+.intro--axis .hero-cta-inline { margin-top: 6px; max-width: 54ch; }
+
+@media (min-width: 1024px) {
+  .intro--axis {
+    grid-template-columns: minmax(220px, 3fr) 9fr; /* identical to .section-grid */
+    gap: clamp(48px, 5vw, 88px);
+  }
+  .intro--axis .intro-aside {
+    padding-top: 22px;
+    border-top: 1px solid var(--hair-strong);
+  }
+  .intro--axis .intro-main {
+    padding-top: 22px;
+    border-top: 1px solid var(--hair);
+  }
+  .intro--axis .owner-quote p { font-size: clamp(28px, 2.45vw, 36px); line-height: 1.08; }
+}
+
 /* =========================  MOTION  ========================= */
 .js .reveal {
   opacity: 0;
